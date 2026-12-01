@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon International Academy | Excellence in Education</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                        },
+                        gold: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-navy-900 text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center space-x-4">
+                <span><i class="fas fa-phone-alt text-amber-400 mr-1.5"></i> +1 (555) 234-5678</span>
+                <span class="hidden md:inline"><i class="fas fa-envelope text-amber-400 mr-1.5"></i> admissions@horizonacademy.edu</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="bg-amber-500 text-navy-900 font-semibold px-2 py-0.5 rounded text-xs">Admissions Open 2026-27</span>
+                <button onclick="openModal('portalModal')" class="hover:text-amber-400 transition font-medium flex items-center">
+                    <i class="fas fa-user-lock mr-1"></i> Student / Parent Portal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- School Logo & Name -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 bg-navy-800 rounded-xl flex items-center justify-center text-amber-400 text-2xl shadow-md group-hover:bg-navy-900 transition">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl sm:text-2xl text-navy-900 block leading-none">Horizon</span>
+                        <span class="text-xs font-semibold tracking-widest text-amber-600 uppercase">International Academy</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex space-x-8 items-center">
+                    <a href="#home" class="text-slate-700 hover:text-navy-800 font-medium transition">Home</a>
+                    <a href="#about" class="text-slate-700 hover:text-navy-800 font-medium transition">About Us</a>
+                    <a href="#academics" class="text-slate-700 hover:text-navy-800 font-medium transition">Academics</a>
+                    <a href="#gallery" class="text-slate-700 hover:text-navy-800 font-medium transition">Campus Gallery</a>
+                    <a href="#faculty" class="text-slate-700 hover:text-navy-800 font-medium transition">Faculty</a>
+                    <a href="#events" class="text-slate-700 hover:text-navy-800 font-medium transition">News & Events</a>
+                    <a href="#admissions" class="bg-navy-800 hover:bg-navy-900 text-white px-5 py-2.5 rounded-xl font-medium shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+                        Apply Now
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#home" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Home</a>
+            <a href="#about" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">About Us</a>
+            <a href="#academics" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Academics</a>
+            <a href="#gallery" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Campus Gallery</a>
+            <a href="#faculty" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Faculty</a>
+            <a href="#events" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">News & Events</a>
+            <div class="pt-2">
+                <a href="#admissions" class="block text-center bg-navy-800 text-white px-5 py-3 rounded-xl font-medium">Apply for Admission</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-navy-900 text-white overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                 alt="University Campus" 
+                 onerror="this.src='https://placehold.co/1920x1080/0f172a/ffffff?text=Horizon+International+Academy'"
+                 class="w-full h-full object-cover opacity-35">
+            <div class="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/85 to-transparent"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36">
+            <div class="max-w-2xl">
+                <span class="inline-block py-1 px-3 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-sm font-semibold mb-6">
+                    Shaping Tomorrow's Global Leaders
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
+                    Where Curiosity Meets <span class="text-amber-400">Excellence.</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 mb-8 leading-relaxed">
+                    Empowering students from Kindergarten through Grade 12 with innovative STEM programs, world-class arts, athletics, and holistic character development.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#admissions" class="bg-amber-500 hover:bg-amber-600 text-navy-900 font-bold px-8 py-4 rounded-xl text-center shadow-lg transition transform hover:-translate-y-0.5">
+                        Enroll Your Child <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#gallery" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold px-8 py-4 rounded-xl text-center transition">
+                        <i class="fas fa-images mr-2"></i> Explore Campus
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Statistics Bar -->
+        <div class="relative bg-navy-800/90 backdrop-blur-md border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-bold text-amber-400 mb-1">100%</div>
+                        <div class="text-xs sm:text-sm text-slate-300 uppercase tracking-wider">University Acceptance</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-bold text-amber-400 mb-1">15:1</div>
+                        <div class="text-xs sm:text-sm text-slate-300 uppercase tracking-wider">Student-Teacher Ratio</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-bold text-amber-400 mb-1">45+</div>
+                        <div class="text-xs sm:text-sm text-slate-300 uppercase tracking-wider">Clubs & Sports Teams</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-bold text-amber-400 mb-1">35+</div>
+                        <div class="text-xs sm:text-sm text-slate-300 uppercase tracking-wider">Years of Legacy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Notice Board Ticker -->
+    <div class="bg-amber-50 border-b border-amber-200 py-3 px-4">
+        <div class="max-w-7xl mx-auto flex items-center space-x-4 overflow-hidden">
+            <span class="bg-amber-600 text-white text-xs font-bold uppercase px-3 py-1 rounded-md shrink-0 flex items-center">
+                <i class="fas fa-bullhorn mr-1.5"></i> Notices
+            </span>
+            <div class="text-sm text-slate-700 font-medium truncate">
+                <span class="font-bold text-navy-900">• Annual Science Fair 2026:</span> Registration closes this Friday! &nbsp;&nbsp;|&nbsp;&nbsp; 
+                <span class="font-bold text-navy-900">• Parent-Teacher Conference:</span> Scheduled for December 15th. &nbsp;&nbsp;|&nbsp;&nbsp;
+                <span class="font-bold text-navy-900">• Winter Break:</span> Campus closed from Dec 22 to Jan 4.
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section & Principal's Welcome -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Image Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Students in classroom" 
+                         onerror="this.src='https://placehold.co/600x800/1e3a8a/ffffff?text=Interactive+Learning'"
+                         class="rounded-2xl shadow-lg w-full h-64 sm:h-80 object-cover">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Teacher helping student" 
+                         onerror="this.src='https://placehold.co/600x800/f59e0b/ffffff?text=Dedicated+Mentors'"
+                         class="rounded-2xl shadow-lg w-full h-64 sm:h-80 object-cover mt-8">
+                </div>
+
+                <!-- Content -->
+                <div>
+                    <span class="text-amber-600 font-bold tracking-wider uppercase text-sm">About Horizon Academy</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2 mb-6">
+                        Nurturing Minds, Building Character Since 1991
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        At Horizon International Academy, we believe education extends far beyond textbooks. Our sprawling 25-acre smart campus combines cutting-edge laboratories, creative arts studios, and Olympic-standard sports facilities to foster well-rounded individuals.
+                    </p>
+                    
+                    <!-- Feature List -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-100 text-navy-800 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Modern STEM Labs</h4>
+                                <p class="text-xs text-slate-500">Robotics, AI & Chemistry suites</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Global Curriculum</h4>
+                                <p class="text-xs text-slate-500">IB & Cambridge accredited</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Safe Smart Campus</h4>
+                                <p class="text-xs text-slate-500">24/7 security & GPS buses</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Arts & Athletics</h4>
+                                <p class="text-xs text-slate-500">Indoor pool, theater & music</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Principal Quote Card -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex items-center space-x-4">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Principal Dr. Eleanor Vance" 
+                             onerror="this.src='https://placehold.co/150x150/1e3a8a/ffffff?text=Principal'"
+                             class="w-16 h-16 rounded-full object-cover border-2 border-amber-500 shrink-0">
+                        <div>
+                            <p class="text-sm italic text-slate-700 mb-1">"Our goal is not just to prepare students for exams, but to prepare them for life with empathy and resilience."</p>
+                            <p class="text-xs font-bold text-navy-900">— Dr. Eleanor Vance, Ph.D. (Principal)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Programs Section -->
+    <section id="academics" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-600 font-bold tracking-wider uppercase text-sm">Academic Pathways</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2 mb-4">Tailored Learning for Every Stage</h2>
+                <p class="text-slate-600">Our progressive curriculum adapts to each child's developmental needs, sparking lifelong curiosity from early childhood to university preparation.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Early Years & Primary -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition group border border-slate-100">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Primary School Students" 
+                             onerror="this.src='https://placehold.co/800x500/3b82f6/ffffff?text=Primary+Years'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-navy-900/90 text-white text-xs font-bold px-3 py-1 rounded-full">Grades K - 5</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Primary & Montessori</h3>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Play-based discovery, foundational literacy, numeracy, bilingual immersion, and creative expression in nurturing classrooms.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-y-1.5 mb-6">
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Interactive Smart Classrooms</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Music, Art & Coding Basics</li>
+                        </ul>
+                        <a href="#admissions" class="text-navy-800 font-semibold text-sm hover:text-amber-600 transition flex items-center">
+                            Explore Curriculum <i class="fas fa-chevron-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Middle School -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition group border border-slate-100">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Middle School Science Lab" 
+                             onerror="this.src='https://placehold.co/800x500/10b981/ffffff?text=Middle+School'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-navy-900/90 text-white text-xs font-bold px-3 py-1 rounded-full">Grades 6 - 8</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Middle School Discovery</h3>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Bridging foundational knowledge with critical thinking, project-based STEM challenges, debate clubs, and leadership workshops.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-y-1.5 mb-6">
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Robotics & Design Thinking</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Model UN & Public Speaking</li>
+                        </ul>
+                        <a href="#admissions" class="text-navy-800 font-semibold text-sm hover:text-amber-600 transition flex items-center">
+                            Explore Curriculum <i class="fas fa-chevron-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: High School -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition group border border-slate-100">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="High School Graduates" 
+                             onerror="this.src='https://placehold.co/800x500/f59e0b/ffffff?text=High+School'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-navy-900/90 text-white text-xs font-bold px-3 py-1 rounded-full">Grades 9 - 12</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">High School & IB Diploma</h3>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                            Rigorous AP and IB tracks paired with dedicated university counseling to prepare scholars for top global institutions.
+                        </p>
+                        <ul class="text-xs text-slate-500 space-y-1.5 mb-6">
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Dedicated College Counseling</li>
+                            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Research Internships & AP Courses</li>
+                        </ul>
+                        <a href="#admissions" class="text-navy-800 font-semibold text-sm hover:text-amber-600 transition flex items-center">
+                            Explore Curriculum <i class="fas fa-chevron-right ml-1.5 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Campus Photo Gallery -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+                <div>
+                    <span class="text-amber-600 font-bold tracking-wider uppercase text-sm">Campus Life</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-1">Explore Our Vibrant Campus</h2>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="galleryFilters">
+                    <button onclick="filterGallery('all', this)" class="filter-btn active bg-navy-800 text-white px-4 py-2 rounded-xl text-sm font-medium transition">All Photos</button>
+                    <button onclick="filterGallery('campus', this)" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-sm font-medium transition">Campus & Labs</button>
+                    <button onclick="filterGallery('sports', this)" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-sm font-medium transition">Sports</button>
+                    <button onclick="filterGallery('arts', this)" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-sm font-medium transition">Arts & Library</button>
+                </div>
+            </div>
+
+            <!-- Photo Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="galleryGrid">
+                <!-- Item 1 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-64" data-category="campus" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Main Academic Building" 
+                         onerror="this.src='https://placehold.co/600x600/1e3a8a/ffffff?text=Main+Building'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+                        <div class="text-white">
+                            <span class="text-xs text-amber-400 font-semibold uppercase">Campus</span>
+                            <h4 class="font-bold">Main Academic Quadrangle</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-64" data-category="arts" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Digital Library" 
+                         onerror="this.src='https://placehold.co/600x600/0f172a/ffffff?text=Central+Library'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+                        <div class="text-white">
+                            <span class="text-xs text-amber-400 font-semibold uppercase">Library</span>
+                            <h4 class="font-bold">25,000+ Volume Resource Center</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-64" data-category="sports" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Indoor Basketball Arena" 
+                         onerror="this.src='https://placehold.co/600x600/d97706/ffffff?text=Basketball+Arena'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+                        <div class="text-white">
+                            <span class="text-xs text-amber-400 font-semibold uppercase">Sports</span>
+                            <h4 class="font-bold">Indoor Championship Arena</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-64" data-category="campus" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Chemistry & Robotics Lab" 
+                         onerror="this.src='https://placehold.co/600x600/059669/ffffff?text=Science+Labs'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+                        <div class="text-white">
+                            <span class="text-xs text-amber-400 font-semibold uppercase">STEM Labs</span>
+                            <h4 class="font-bold">Advanced Science & Biotech Lab</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-64" data-category="arts" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Orchestra & Music Studio" 
+                         onerror="this.src='https://placehold.co/600x600/7c3aed/ffffff?text=Music+Studio'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+                        <div class="text-white">
+                            <span class="text-xs text-amber-400 font-semibold uppercase">Performing Arts</span>
+                            <h4 class="font-bold">Symphony & Acoustic Studios</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-64" data-category="sports" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="FIFA Standard Soccer Field" 
+                         onerror="this.src='https://placehold.co/600x600/16a34a/ffffff?text=Soccer+Stadium'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+                        <div class="text-white">
+                            <span class="text-xs text-amber-400 font-semibold uppercase">Athletics</span>
+                            <h4 class="font-bold">Varsity Turf & Track Complex</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-64" data-category="campus" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Collaborative Innovation Hub" 
+                         onerror="this.src='https://placehold.co/600x600/2563eb/ffffff?text=Innovation+Hub'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+                        <div class="text-white">
+                            <span class="text-xs text-amber-400 font-semibold uppercase">Technology</span>
+                            <h4 class="font-bold">Student Innovation & Robotics Hub</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-64" data-category="arts" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Fine Arts Painting Studio" 
+                         onerror="this.src='https://placehold.co/600x600/db2777/ffffff?text=Art+Studio'"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+                        <div class="text-white">
+                            <span class="text-xs text-amber-400 font-semibold uppercase">Visual Arts</span>
+                            <h4 class="font-bold">Fine Arts & Sculpture Gallery</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Spotlight -->
+    <section id="faculty" class="py-20 bg-slate-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-amber-600 font-bold tracking-wider uppercase text-sm">World-Class Educators</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2 mb-4">Meet Our Distinguished Faculty</h2>
+                <p class="text-slate-600">Over 75% of our educators hold Master's or Doctoral degrees, bringing passion and real-world expertise into every lesson.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Faculty 1 -->
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition border border-slate-100">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Prof. Marcus Sterling" 
+                         onerror="this.src='https://placehold.co/300x300/1e3a8a/ffffff?text=Prof.+Sterling'"
+                         class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100">
+                    <h3 class="font-bold text-lg text-navy-900">Prof. Marcus Sterling</h3>
+                    <p class="text-amber-600 text-xs font-semibold uppercase tracking-wide mb-2">Head of Sciences & Robotics</p>
+                    <p class="text-slate-500 text-xs">M.Sc. Physics, MIT • 14 Years Teaching Experience</p>
+                </div>
+
+                <!-- Faculty 2 -->
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition border border-slate-100">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Dr. Sofia Alverez" 
+                         onerror="this.src='https://placehold.co/300x300/1e3a8a/ffffff?text=Dr.+Alverez'"
+                         class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100">
+                    <h3 class="font-bold text-lg text-navy-900">Dr. Sofia Alverez</h3>
+                    <p class="text-amber-600 text-xs font-semibold uppercase tracking-wide mb-2">Chair of Humanities & IB</p>
+                    <p class="text-slate-500 text-xs">Ph.D. Literature, Oxford • Published Author</p>
+                </div>
+
+                <!-- Faculty 3 -->
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition border border-slate-100">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="David Chen" 
+                         onerror="this.src='https://placehold.co/300x300/1e3a8a/ffffff?text=David+Chen'"
+                         class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100">
+                    <h3 class="font-bold text-lg text-navy-900">David Chen, M.Ed.</h3>
+                    <p class="text-amber-600 text-xs font-semibold uppercase tracking-wide mb-2">Mathematics Department</p>
+                    <p class="text-slate-500 text-xs">Stanford Alumnus • National Math Olympiad Coach</p>
+                </div>
+
+                <!-- Faculty 4 -->
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition border border-slate-100">
+                    <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Clara Jenkins" 
+                         onerror="this.src='https://placehold.co/300x300/1e3a8a/ffffff?text=Clara+Jenkins'"
+                         class="w-28 h-28 rounded-full mx-auto object-cover mb-4 border-4 border-slate-100">
+                    <h3 class="font-bold text-lg text-navy-900">Clara Jenkins</h3>
+                    <p class="text-amber-600 text-xs font-semibold uppercase tracking-wide mb-2">Director of Arts & Music</p>
+                    <p class="text-slate-500 text-xs">Juilliard Graduate • Symphony Conductor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Upcoming Events -->
+    <section id="events" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-amber-600 font-bold tracking-wider uppercase text-sm">Calendar & Updates</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-1">Upcoming School Events</h2>
+                </div>
+                <button onclick="showToast('Full academic calendar PDF downloaded!')" class="hidden sm:inline-flex items-center text-navy-800 font-semibold hover:text-amber-600 transition">
+                    <i class="fas fa-calendar-alt mr-2"></i> Download 2026-27 Calendar
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Event 1 -->
+                <div class="flex bg-slate-50 rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400 transition">
+                    <div class="bg-navy-800 text-white rounded-xl w-20 h-20 flex flex-col items-center justify-center shrink-0 mr-5">
+                        <span class="text-xs uppercase font-bold text-amber-400">Dec</span>
+                        <span class="text-2xl font-bold">12</span>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">STEM Exhibition</span>
+                        <h3 class="font-bold text-navy-900 text-lg mt-1">Annual Robotics & Science Expo</h3>
+                        <p class="text-slate-600 text-sm mt-1">Main Auditorium • 9:00 AM - 3:00 PM</p>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="flex bg-slate-50 rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400 transition">
+                    <div class="bg-navy-800 text-white rounded-xl w-20 h-20 flex flex-col items-center justify-center shrink-0 mr-5">
+                        <span class="text-xs uppercase font-bold text-amber-400">Dec</span>
+                        <span class="text-2xl font-bold">18</span>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-purple-600 bg-purple-50 px-2.5 py-0.5 rounded-full">Performing Arts</span>
+                        <h3 class="font-bold text-navy-900 text-lg mt-1">Winter Symphony & Drama Gala</h3>
+                        <p class="text-slate-600 text-sm mt-1">Horizon Performing Center • 6:30 PM</p>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="flex bg-slate-50 rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400 transition">
+                    <div class="bg-navy-800 text-white rounded-xl w-20 h-20 flex flex-col items-center justify-center shrink-0 mr-5">
+                        <span class="text-xs uppercase font-bold text-amber-400">Jan</span>
+                        <span class="text-2xl font-bold">10</span>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">Admissions</span>
+                        <h3 class="font-bold text-navy-900 text-lg mt-1">Open House & Campus Tour</h3>
+                        <p class="text-slate-600 text-sm mt-1">Welcome Center • 10:00 AM - 1:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Admission Inquiry & Application Form -->
+    <section id="admissions" class="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Info -->
+                <div class="lg:col-span-5">
+                    <span class="text-amber-400 font-bold tracking-wider uppercase text-sm">Join Our Community</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-6">Admissions Open for 2026–2027</h2>
+                    <p class="text-slate-300 leading-relaxed mb-8">
+                        Begin your child's journey at Horizon International Academy. Fill out our quick online application form to schedule a personalized campus tour and counseling session.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">1</div>
+                            <div>
+                                <h4 class="font-bold">Submit Online Inquiry</h4>
+                                <p class="text-xs text-slate-400">Complete the form with student details</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold">Campus Tour & Assessment</h4>
+                                <p class="text-xs text-slate-400">Meet our faculty and explore facilities</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">3</div>
+                            <div>
+                                <h4 class="font-bold">Welcome to Horizon</h4>
+                                <p class="text-xs text-slate-400">Receive admission offer & orientation kit</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <div class="lg:col-span-7">
+                    <form id="admissionForm" onsubmit="handleAdmissionSubmit(event)" class="bg-white text-slate-800 p-6 sm:p-10 rounded-3xl shadow-2xl">
+                        <h3 class="font-serif text-2xl font-bold text-navy-900 mb-6">Online Admission Application</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Student's Full Name *</label>
+                                <input type="text" required placeholder="e.g. Liam Johnson" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Applying for Grade *</label>
+                                <select required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition bg-white">
+                                    <option value="">Select Grade...</option>
+                                    <option value="kg">Kindergarten (KG1 - KG2)</option>
+                                    <option value="primary">Primary School (Grades 1 - 5)</option>
+                                    <option value="middle">Middle School (Grades 6 - 8)</option>
+                                    <option value="high">High School (Grades 9 - 12)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Parent / Guardian Name *</label>
+                                <input type="text" required placeholder="e.g. Sarah Johnson" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Phone Number *</label>
+                                <input type="tel" required placeholder="+1 (555) 000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition">
+                            </div>
+                        </div>
+                        <div class="mb-5">
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Parent Email Address *</label>
+                            <input type="email" required placeholder="parent@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Additional Questions or Notes</label>
+                            <textarea rows="3" placeholder="Tell us about your child's interests or transport requirements..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-navy-900 font-bold py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                            Submit Application <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-navy-800 rounded-xl flex items-center justify-center text-amber-400 text-xl">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <span class="font-serif font-bold text-xl text-white">Horizon Academy</span>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">
+                        Inspiring academic excellence, global citizenship, and lifelong curiosity in every student.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-navy-900 flex items-center justify-center transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-navy-900 flex items-center justify-center transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-navy-900 flex items-center justify-center transition"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-amber-500 hover:text-navy-900 flex items-center justify-center transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#about" class="hover:text-amber-400 transition">About Our School</a></li>
+                        <li><a href="#academics" class="hover:text-amber-400 transition">Academic Curriculum</a></li>
+                        <li><a href="#gallery" class="hover:text-amber-400 transition">Campus Photo Gallery</a></li>
+                        <li><a href="#faculty" class="hover:text-amber-400 transition">Our Faculty</a></li>
+                        <li><a href="#admissions" class="hover:text-amber-400 transition">Fee Structure & Scholarships</a></li>
+                    </ul>
+                </div>
+
+                <!-- Campus Facilities -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Campus & Portals</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="openModal('portalModal')" class="hover:text-amber-400 transition">Student LMS Login</button></li>
+                        <li><button onclick="openModal('portalModal')" class="hover:text-amber-400 transition">Parent Fee Portal</button></li>
+                        <li><a href="#events" class="hover:text-amber-400 transition">Academic Calendar</a></li>
+                        <li><a href="#admissions" class="hover:text-amber-400 transition">Transport & Cafeteria</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-amber-400 mt-1"></i>
+                            <span>742 Evergreen Academic Way, Knowledge Park, NY 10001</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone-alt text-amber-400"></i>
+                            <span>+1 (555) 234-5678</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-amber-400"></i>
+                            <span>info@horizonacademy.edu</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 text-center text-xs">
+                <p>&copy; 2026 Horizon International Academy. All Rights Reserved. Accredited by International Baccalaureate & Cambridge Assessment.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Student / Parent Login Modal -->
+    <div id="portalModal" class="fixed inset-0 z-50 hidden bg-navy-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative">
+            <button onclick="closeModal('portalModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-navy-800 text-amber-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">Campus Portal Login</h3>
+                <p class="text-xs text-slate-500 mt-1">Access grades, attendance, homework & fee receipts</p>
+            </div>
+            <form onsubmit="handlePortalLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Role</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+                        <option>Student</option>
+                        <option>Parent / Guardian</option>
+                        <option>Faculty / Staff</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Student / Staff ID</label>
+                    <input type="text" required placeholder="e.g. HIA-2026-884" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                </div>
+                <button type="submit" class="w-full bg-navy-800 hover:bg-navy-900 text-white font-bold py-3 rounded-xl transition">
+                    Sign In to Portal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div id="lightboxModal" onclick="closeModal('lightboxModal')" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal('lightboxModal')" class="absolute -top-10 right-0 text-white hover:text-amber-400 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Campus Preview" class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl">
+            <p id="lightboxCaption" class="text-white text-center font-semibold mt-4 text-lg"></p>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast (Replaces alert) -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-navy-900 text-white px-6 py-4 rounded-2xl shadow-2xl border border-amber-500/40 flex items-center space-x-3 max-w-sm">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i class="fas fa-check"></i>
+        </div>
+        <p id="toastMessage" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Gallery Category Filtering
+        function filterGallery(category, btnElement) {
+            // Update active button styling
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-800', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            btnElement.classList.remove('bg-slate-100', 'text-slate-700');
+            btnElement.classList.add('bg-navy-800', 'text-white');
+
+            // Filter items
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Lightbox Preview
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const title = element.querySelector('h4').innerText;
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightboxCaption').innerText = title;
+            openModal('lightboxModal');
+        }
+
+        // Modal Helpers
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+
+        // Handle Admission Form Submission
+        function handleAdmissionSubmit(e) {
+            e.preventDefault();
+            showToast('Application submitted! Our admissions team will contact you within 24 hours.');
+            e.target.reset();
+        }
+
+        // Handle Portal Login
+        function handlePortalLogin(e) {
+            e.preventDefault();
+            closeModal('portalModal');
+            showToast('Welcome back! Redirecting to your Student/Parent Dashboard...');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
